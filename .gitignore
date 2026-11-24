@@ -49,3 +49,4 @@ docs/superpowers_guide.md
 # Local runtime PIDs
 *.pid
 .netfit_*.pid
+PAYOS_INTEGRATION_GUIDE.md
