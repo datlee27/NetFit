@@ -23,7 +23,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
-docs-me/ 
 bin/
 obj/
 
@@ -36,15 +35,17 @@ obj/
 **/appsettings.Development.json
 # Agents
 .agents/workflows/
-
-# Superpowers Plugin (Local Only)
 .agents/skills/superpowers/
-docs/superpowers_guide.md
 
 # Python
 **/venv/
 **/__pycache__/
 *.pyc
+
+# Local internal documentation (blocked from upstream)
+docs/
+docs-me/
+*PAYOS_INTEGRATION_GUIDE.md
 
 # Local runtime PIDs
 *.pid
