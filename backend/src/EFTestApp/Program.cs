@@ -14,7 +14,8 @@ namespace EFTestApp
             Console.WriteLine("Querying database...");
             try
             {
-                var connectionString = "Server=127.0.0.1;Port=3306;Database=FitnessProject;User=root;Password=Hung29022004;AllowPublicKeyRetrieval=True;CharSet=utf8mb4;ConvertZeroDateTime=True;";
+                var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+                    ?? "Server=127.0.0.1;Port=3306;Database=fitnessproject;User=root;Password=YOUR_DATABASE_PASSWORD;AllowPublicKeyRetrieval=True;CharSet=utf8mb4;ConvertZeroDateTime=True;";
                 
                 var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
                 optionsBuilder.UseMySql(connectionString, Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.42-mysql"))
@@ -87,7 +88,9 @@ namespace EFTestApp
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseMySql("server=localhost;database=FitnessProject;user=root;password=test", 
+            var connStr = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+                ?? "server=localhost;database=fitnessproject;user=root;password=YOUR_DATABASE_PASSWORD";
+            optionsBuilder.UseMySql(connStr, 
                                     Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.42-mysql"));
         }
 
